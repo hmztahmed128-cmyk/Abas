@@ -1,0 +1,8 @@
+2026-02-10 19:05:53 | URL: https://www.google.com | Clean: No immediate threats detected.
+2026-02-10 19:07:01 | URL: https://www.unicef.org | Clean: No immediate threats detected.
+19:24 | RELIEF FORM | https://g.qal3a.online/2026 /02/der.html
+19:33 | RELIEF FORM | https://g.qal3a.online/2026 /02/der.html
+19:43 | STATUS: DANGER (PHISHING) | https://www.sana.sy
+19:44 | STATUS: DANGER (PHISHING) | https://www.sana.sy
+19:46 | STATUS: RELIEF FORM (SAFE) | https://www.icrc.org
+20:02 | STATUS: RELIEF FORM (PROBABLY SAFE) | https://www.icrc.org

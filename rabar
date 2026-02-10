@@ -1,0 +1,64 @@
+from flask import Flask, render_template_string, request
+import requests
+
+app = Flask(__name__)
+
+# Professional UI Design (Black & Green)
+HTML_TEMPLATE = '''
+<!DOCTYPE html>
+<html>
+<head>
+    <title>RADAR SMART v5.1</title>
+    <style>
+        body { background: #0d0d0d; color: #00ff41; font-family: sans-serif; text-align: center; padding: 40px; }
+        .box { border: 2px solid #00ff41; padding: 30px; border-radius: 20px; background: #1a1a1a; display: inline-block; box-shadow: 0 0 25px #00ff41; }
+        input { width: 300px; padding: 12px; border-radius: 8px; border: 1px solid #00ff41; background: #000; color: #fff; margin-bottom: 10px; }
+        button { padding: 12px 25px; background: #00ff41; color: #000; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; }
+        .alert { margin-top: 20px; padding: 15px; border-radius: 10px; border: 2px solid; }
+    </style>
+</head>
+<body>
+    <div class="box">
+        <h1>🛡️ RADAR WEB ENGINE v5.1</h1>
+        <form method="POST">
+            <input type="text" name="url" placeholder="Enter Link Here..." required><br>
+            <button type="submit">ANALYZE SYSTEM</button>
+        </form>
+        {% if res %}
+        <div class="alert" style="border-color: {{ col }}; color: {{ col }};">
+            <h3>{{ res }}</h3>
+            <p>Target: {{ url }}</p>
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>
+'''
+
+@app.route('/', methods=['GET', 'POST'])
+def index():
+    res, url, col = None, None, "#00ff41"
+    if request.method == 'POST':
+        url = request.form.get('url').strip()
+        try:
+            is_secure = url.lower().startswith("https")
+            raw = requests.get(url, timeout=7).text.lower()
+            
+            # Smart Detection Logic
+            d_count = raw.count('password') + raw.count('login')
+            r_count = raw.count('help') + raw.count('relief') + raw.count('humanitarian')
+
+            if r_count > 1:
+                res, col = "💙 SAFE: HUMANITARIAN / RELIEF SITE", "#00ffff"
+            elif d_count > 3 and not is_secure:
+                res, col = "🚨 HIGH RISK: UNSECURE PHISHING", "#ff0000"
+            elif d_count > 0:
+                res, col = "ℹ️ INFO: SECURE LOGIN PAGE DETECTED", "#ffff00"
+            else:
+                res, col = "✅ SAFE: CLEAN SITE", "#00ff41"
+        except:
+            res, col = "⚠️ ERROR: CONNECTION FAILED", "#ff8800"
+    return render_template_string(HTML_TEMPLATE, res=res, url=url, col=col)
+
+if __name__ == '__main__':
+    app.run(host='0.0.0.0', port=5000)
